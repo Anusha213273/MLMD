@@ -1,7 +1,7 @@
-#STEP 1:
-import libraries
+#STEP 1:Import libraries
+import pandas as pd
 import joblib
-from sklearn.dataset import load_breast-cancer
+from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split,GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandrdScaler
@@ -20,7 +20,7 @@ from sklearn.metrics import(
 data=load_breast_cancer()
 X=pd.DataFrame(
   data.data,
-  columns=data.featurn_names
+  columns=data.feature_names
 )
 y=pd.Series(data.target,name="target")
 print("Dataset shape:",X.shape)
@@ -37,7 +37,7 @@ X_train,X_test,y_train,y_test=train_test_split(
   stratify=y
 )
 print("\nTraining samples:",X_train.shape[0])
-print("\Testing sample:",X_test.shape[0])
+print("\Testing samples:",X_test.shape[0])
 #STEP 4:Define classification algorithms
 models={
   "Logistic Regression":LogisticRegression(
@@ -66,7 +66,7 @@ param_grid={
     "model__max_depth":[None,3,5,10],
     "modeel__min_samples_split":[2,5,10]
   },
-  "Random Forest"{
+  "Random Forest":{
     "model__n_estimators":[100,200],
     "model__max_depth":[None,5,10],
     "model__min_samples_split":[2,5]
