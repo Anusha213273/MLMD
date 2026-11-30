@@ -145,7 +145,7 @@ for model_name,model in models.items():
   results_df=pd.DataFrame(results)
   
   results_df=result_df.sort_values(
-    by="Best F1 Score",
+    by="BestF1Score",
     ascending=False
   )
   
@@ -155,17 +155,17 @@ for model_name,model in models.items():
   
   print(
     results_df[
-      ["Model",Best F1 Score"]
+         ["Model","BestF1Score"]
       ].to_string(index=False)
   )
   
   #STEP 8: Select the best model
   
-  best_model_name=results_df.iloc[0]["Model"]
+  best_model_name = results_df.iloc[0]["Model"]
   
-  best_model=best_models[best_model_name]
+  best_model = best_model[best_model_name]
   
-  best_cv_f1=results.df.iloc[0]["Best F1 Score"]
+  best_cv_f1 = results.df.iloc[0]["BestF1Score"]
   
   print("\nBest model based on cv F1-Score:")
   print(best_model_name)
@@ -177,7 +177,7 @@ for model_name,model in models.items():
   
   y_pred=best_model.predict(X_test)
   
-  print("\n"+="*60)
+  print("\n" + "=" *60)
   print("FINAL MODEL EVALUATION")
   print("="*60)
   
