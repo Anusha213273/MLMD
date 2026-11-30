@@ -10,7 +10,7 @@ from sklearn.preprocessing import StandrdScaler
 from sklearn.liner_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.ensembel import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 
 from sklearn.metrics import (
