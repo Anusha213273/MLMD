@@ -6,7 +6,7 @@ import joblib
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split,GridSearchCV
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandrdScaler
+from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
@@ -103,8 +103,8 @@ param_grid = {
 }
 #STEP 6: Run GridSearchCV for every algorithm
 
-result=[]
-best_model={}
+result= []
+best_models={}
 
 for model_name,model in models.items():
   
@@ -144,8 +144,8 @@ for model_name,model in models.items():
   
   results_df=pd.DataFrame(results)
   
-  results_df=result_df.sort_values(
-    by="BestF1Score",
+  results_df = result_df.sort_values(
+    by="Best F1 Score",
     ascending=False
   )
   
